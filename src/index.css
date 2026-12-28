@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b1f33;
+  --color-abyss: #071626;
+  --color-steel: #123a5c;
+  --color-steel-light: #2e6da4;
+  --color-sky: #7fd1ff;
+  --color-amber: #ffb703;
+  --color-amber-light: #ffc933;
+  --color-rust: #c2410c;
+  --color-rust-light: #e4572e;
+  --color-paper: #f5f0e6;
+  --color-cream: #fdfbf5;
+  --color-sand: #e9e1cf;
+  --color-teal: #0e7c66;
+  --color-danger: #d62828;
+
+  --font-display: "Archivo", "Barlow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-spin-slow: spin 14s linear infinite;
+  --animate-pulse-pin: pulse-pin 2s ease-out infinite;
+  --animate-scroll-dot: scroll-dot 1.8s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-pin {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+}
+
+/* ---- GTT emblem: 3D coin-spin ---- */
+@keyframes gtt-spin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+
+.gtt-stage {
+  perspective: 560px;
+}
+.gtt-inner {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.gtt-spin {
+  animation: gtt-spin var(--gtt-dur, 16s) linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper font-body text-ink antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #ffb703;
+  color: #0b1f33;
+}
+
+/* ---- Scrollbars in the site's own language ---- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #123a5c #e9e1cf;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: #e9e1cf;
+}
+*::-webkit-scrollbar-thumb {
+  background: #123a5c;
+  border-radius: 8px;
+  border: 2px solid #e9e1cf;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #ffb703;
+}
+
+.scroll-amber {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 183, 3, 0.7) rgba(11, 31, 51, 0.08);
+}
+.scroll-amber::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.scroll-amber::-webkit-scrollbar-track {
+  background: rgba(11, 31, 51, 0.08);
+  border-radius: 6px;
+}
+.scroll-amber::-webkit-scrollbar-thumb {
+  background: rgba(255, 183, 3, 0.85);
+  border-radius: 6px;
+  border: none;
+}
+.scroll-amber::-webkit-scrollbar-thumb:hover {
+  background: #ffb703;
+}
+
+.scroll-dark {
+  scrollbar-color: #ffb703 #071626;
+}
+.scroll-dark::-webkit-scrollbar-track {
+  background: #071626;
+}
+.scroll-dark::-webkit-scrollbar-thumb {
+  background: #ffb703;
+  border-color: #071626;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .overline-tag {
+    @apply font-mono text-[11px] font-semibold tracking-[0.28em] uppercase;
+  }
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md font-display text-sm font-bold tracking-wide transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber select-none;
+  }
+}
+
+/* Blueprint grid for dark sections */
+.blueprint {
+  background-image:
+    linear-gradient(rgba(127, 209, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 209, 255, 0.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Fine paper grid for light sections */
+.paper-grid {
+  background-image:
+    linear-gradient(rgba(11, 31, 51, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 31, 51, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(11, 31, 51, 0.14);
+  color: transparent;
+}
+.text-outline-light {
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.1);
+  color: transparent;
+}
+
+/* 3D tilt cards */
+.tilt-card {
+  transform: perspective(850px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform 0.16s ease-out, box-shadow 0.25s ease;
+  will-change: transform;
+  transform-style: preserve-3d;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-pulse-pin,
+  .animate-scroll-dot,
+  .gtt-spin {
+    animation: none !important;
+  }
+}
